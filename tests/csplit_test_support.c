@@ -43,6 +43,10 @@ int csplit_test_get_version(
 
 	version_string = libcsplit_get_version();
 
+	CSPLIT_TEST_ASSERT_IS_NOT_NULL(
+	 "version_string",
+	 version_string );
+
 	result = narrow_string_compare(
 	          version_string,
 	          LIBCSPLIT_VERSION_STRING,

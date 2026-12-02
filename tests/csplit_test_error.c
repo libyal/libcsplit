@@ -37,12 +37,55 @@
 int csplit_test_error_free(
      void )
 {
-	/* Test invocation of function only
+	libcsplit_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test invocation of function with NULL
 	 */
 	libcsplit_error_free(
 	 NULL );
 
+	libcsplit_error_free(
+	 &error );
+
+	CSPLIT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test freeing an actual error
+	 */
+	result = libcsplit_narrow_string_split(
+	          NULL,
+	          0,
+	          ' ',
+	          NULL,
+	          &error );
+
+	CSPLIT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	CSPLIT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcsplit_error_free(
+	 &error );
+
+	CSPLIT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
 	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcsplit_error_free(
+		 &error );
+	}
+	return( 0 );
 }
 
 /* Tests the libcsplit_error_fprint function
@@ -51,13 +94,57 @@ int csplit_test_error_free(
 int csplit_test_error_fprint(
      void )
 {
-	/* Test invocation of function only
+	libcsplit_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test error cases
 	 */
-	libcsplit_error_fprint(
-	 NULL,
-	 NULL );
+	result = libcsplit_error_fprint(
+	          NULL,
+	          NULL );
+
+	CSPLIT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	result = libcsplit_narrow_string_split(
+	          NULL,
+	          0,
+	          ' ',
+	          NULL,
+	          &error );
+
+	CSPLIT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	CSPLIT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	result = libcsplit_error_fprint(
+	          error,
+	          NULL );
+
+	CSPLIT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcsplit_error_free(
+	 &error );
 
 	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcsplit_error_free(
+		 &error );
+	}
+	return( 0 );
 }
 
 /* Tests the libcsplit_error_sprint function
@@ -66,14 +153,63 @@ int csplit_test_error_fprint(
 int csplit_test_error_sprint(
      void )
 {
-	/* Test invocation of function only
+	char string[ 1024 ];
+
+	libcsplit_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test error cases
 	 */
-	libcsplit_error_sprint(
-	 NULL,
-	 NULL,
+	result = libcsplit_error_sprint(
+	          NULL,
+	          NULL,
+	          0 );
+
+	CSPLIT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	/* Test regular case
+	 */
+	result = libcsplit_narrow_string_split(
+	          NULL,
+	          0,
+	          ' ',
+	          NULL,
+	          &error );
+
+	CSPLIT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	CSPLIT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	result = libcsplit_error_sprint(
+	          error,
+	          string,
+	          1024 );
+
+	CSPLIT_TEST_ASSERT_GREATER_THAN_INT(
+	 "result",
+	 result,
 	 0 );
 
+	libcsplit_error_free(
+	 &error );
+
 	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcsplit_error_free(
+		 &error );
+	}
+	return( 0 );
 }
 
 /* Tests the libcsplit_error_backtrace_fprint function
@@ -82,13 +218,57 @@ int csplit_test_error_sprint(
 int csplit_test_error_backtrace_fprint(
      void )
 {
-	/* Test invocation of function only
+	libcsplit_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test error cases
 	 */
-	libcsplit_error_backtrace_fprint(
-	 NULL,
-	 NULL );
+	result = libcsplit_error_backtrace_fprint(
+	          NULL,
+	          NULL );
+
+	CSPLIT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	result = libcsplit_narrow_string_split(
+	          NULL,
+	          0,
+	          ' ',
+	          NULL,
+	          &error );
+
+	CSPLIT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	CSPLIT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	result = libcsplit_error_backtrace_fprint(
+	          error,
+	          NULL );
+
+	CSPLIT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcsplit_error_free(
+	 &error );
 
 	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcsplit_error_free(
+		 &error );
+	}
+	return( 0 );
 }
 
 /* Tests the libcsplit_error_backtrace_sprint function
@@ -97,14 +277,63 @@ int csplit_test_error_backtrace_fprint(
 int csplit_test_error_backtrace_sprint(
      void )
 {
-	/* Test invocation of function only
+	char string[ 1024 ];
+
+	libcsplit_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test error cases
 	 */
-	libcsplit_error_backtrace_sprint(
-	 NULL,
-	 NULL,
+	result = libcsplit_error_backtrace_sprint(
+	          NULL,
+	          NULL,
+	          0 );
+
+	CSPLIT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	/* Test regular case
+	 */
+	result = libcsplit_narrow_string_split(
+	          NULL,
+	          0,
+	          ' ',
+	          NULL,
+	          &error );
+
+	CSPLIT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	CSPLIT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	result = libcsplit_error_backtrace_sprint(
+	          error,
+	          string,
+	          1024 );
+
+	CSPLIT_TEST_ASSERT_GREATER_THAN_INT(
+	 "result",
+	 result,
 	 0 );
 
+	libcsplit_error_free(
+	 &error );
+
 	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcsplit_error_free(
+		 &error );
+	}
+	return( 0 );
 }
 
 /* The main program

@@ -38,8 +38,8 @@ int libcsplit_narrow_string_split(
      libcsplit_narrow_split_string_t **split_string,
      libcerror_error_t **error )
 {
-	char *segment_start    = NULL;
 	char *segment_end      = NULL;
+	char *segment_start    = NULL;
 	char *string_end       = NULL;
 	char *string_start     = NULL;
 	static char *function  = "libcsplit_narrow_string_split";
@@ -86,7 +86,7 @@ int libcsplit_narrow_string_split(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_VALUE_ALREADY_SET,
-		 "%s: invalid split string already set.",
+		 "%s: invalid split string value already set.",
 		 function );
 
 		return( -1 );
@@ -214,30 +214,26 @@ int libcsplit_narrow_string_split(
 	     segment_index < number_of_segments;
 	     segment_index++ )
 	{
-		segment_end = segment_start;
+		segment_end    = segment_start;
+		segment_length = -1;
 
 		while( segment_end <= string_end )
 		{
 			if( ( segment_end == string_end )
 			 || ( *segment_end == 0 ) )
 			{
-				segment_end = NULL;
+				segment_length = (ssize_t) ( segment_end - segment_start );
+				segment_end    = NULL;
 
 				break;
 			}
 			else if( *segment_end == delimiter )
 			{
+				segment_length = (ssize_t) ( segment_end - segment_start );
+
 				break;
 			}
 			segment_end++;
-		}
-		if( segment_end == NULL )
-		{
-			segment_length = (ssize_t) ( string_end - segment_start );
-		}
-		else
-		{
-			segment_length = (ssize_t) ( segment_end - segment_start );
 		}
 		if( segment_length >= 0 )
 		{

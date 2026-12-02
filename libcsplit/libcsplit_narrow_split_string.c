@@ -64,6 +64,17 @@ int libcsplit_narrow_split_string_initialize(
 
 		return( -1 );
 	}
+	if( string_size > (size_t) SSIZE_MAX )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_VALUE_EXCEEDS_MAXIMUM,
+		 "%s: invalid string size value exceeds maximum.",
+		 function );
+
+		return( -1 );
+	}
 	if( number_of_segments < 0 )
 	{
 		libcerror_error_set(
@@ -76,7 +87,7 @@ int libcsplit_narrow_split_string_initialize(
 		return( -1 );
 	}
 	internal_split_string = memory_allocate_structure(
-			         libcsplit_internal_narrow_split_string_t );
+	                         libcsplit_internal_narrow_split_string_t );
 
 	if( internal_split_string == NULL )
 	{
@@ -131,7 +142,7 @@ int libcsplit_narrow_split_string_initialize(
 			libcerror_error_set(
 			 error,
 			 LIBCERROR_ERROR_DOMAIN_MEMORY,
-			 LIBCERROR_MEMORY_ERROR_SET_FAILED,
+			 LIBCERROR_MEMORY_ERROR_COPY_FAILED,
 			 "%s: unable to copy string.",
 			 function );
 

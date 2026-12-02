@@ -12,11 +12,11 @@ check_AUTOTESTS = \
 
 check_PROGRAMS = \
 	csplit_test_error \
-	csplit_test_narrow_string \
 	csplit_test_narrow_split_string \
+	csplit_test_narrow_string \
 	csplit_test_support \
-	csplit_test_wide_string \
-	csplit_test_wide_split_string
+	csplit_test_wide_split_string \
+	csplit_test_wide_string
 
 csplit_test_error_SOURCES = \
 	csplit_test_error.c \
@@ -26,18 +26,6 @@ csplit_test_error_SOURCES = \
 
 csplit_test_error_LDADD = \
 	../libcsplit/libcsplit.la
-
-csplit_test_narrow_string_SOURCES = \
-	csplit_test_libcerror.h \
-	csplit_test_libcsplit.h \
-	csplit_test_macros.h \
-	csplit_test_memory.c csplit_test_memory.h \
-	csplit_test_narrow_string.c \
-	csplit_test_unused.h
-
-csplit_test_narrow_string_LDADD = \
-	../libcsplit/libcsplit.la \
-	@LIBCERROR_LIBADD@
 
 csplit_test_narrow_split_string_SOURCES = \
 	csplit_test_libcerror.h \
@@ -51,6 +39,24 @@ csplit_test_narrow_split_string_LDADD = \
 	../libcsplit/libcsplit.la \
 	@LIBCERROR_LIBADD@
 
+csplit_test_narrow_string_SOURCES = \
+	csplit_test_libcerror.h \
+	csplit_test_libcsplit.h \
+	csplit_test_macros.h \
+	csplit_test_memory.c csplit_test_memory.h \
+	csplit_test_narrow_string.c \
+	csplit_test_unused.h
+
+csplit_test_narrow_string_LDADD = \
+	../libcsplit/libcsplit.la \
+	@LIBCERROR_LIBADD@
+
+if HAVE_GNU_LD_WRAP
+csplit_test_narrow_string_LDFLAGS = \
+	-Wl,--wrap=libcsplit_narrow_split_string_get_string \
+	-Wl,--wrap=libcsplit_narrow_split_string_set_segment_by_index
+endif
+
 csplit_test_support_SOURCES = \
 	csplit_test_libcsplit.h \
 	csplit_test_macros.h \
@@ -59,6 +65,18 @@ csplit_test_support_SOURCES = \
 
 csplit_test_support_LDADD = \
 	../libcsplit/libcsplit.la
+
+csplit_test_wide_split_string_SOURCES = \
+	csplit_test_libcerror.h \
+	csplit_test_libcsplit.h \
+	csplit_test_macros.h \
+	csplit_test_memory.c csplit_test_memory.h \
+	csplit_test_unused.h \
+	csplit_test_wide_split_string.c
+
+csplit_test_wide_split_string_LDADD = \
+	../libcsplit/libcsplit.la \
+	@LIBCERROR_LIBADD@
 
 csplit_test_wide_string_SOURCES = \
 	csplit_test_libcerror.h \
@@ -72,17 +90,11 @@ csplit_test_wide_string_LDADD = \
 	../libcsplit/libcsplit.la \
 	@LIBCERROR_LIBADD@
 
-csplit_test_wide_split_string_SOURCES = \
-	csplit_test_libcerror.h \
-	csplit_test_libcsplit.h \
-	csplit_test_macros.h \
-	csplit_test_memory.c csplit_test_memory.h \
-	csplit_test_unused.h \
-	csplit_test_wide_split_string.c
-
-csplit_test_wide_split_string_LDADD = \
-	../libcsplit/libcsplit.la \
-	@LIBCERROR_LIBADD@
+if HAVE_GNU_LD_WRAP
+csplit_test_wide_string_LDFLAGS = \
+	-Wl,--wrap=libcsplit_wide_split_string_get_string \
+	-Wl,--wrap=libcsplit_wide_split_string_set_segment_by_index
+endif
 
 AUTOM4TE = autom4te
 AUTOTEST = $(AUTOM4TE) --language=autotest

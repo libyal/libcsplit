@@ -30,13 +30,16 @@ extern "C" {
 
 #if defined( HAVE_MEMORY_TESTS )
 
-/* Memory tests only support aarch64, x86 or x86-64 architectures */
+/* Memory tests only support aarch64, x86 or x86-64 architectures
+ */
 #if defined( __aarch64__ ) || defined( __x86__ ) || defined( __x86_64__ )
 
-/* Memory tests cannot be used in combination with DLLs or CygWin */
+/* Memory tests cannot be used in combination with DLLs or CygWin
+ */
 #if !defined( LIBCSPLIT_DLL_IMPORT ) && !defined( __CYGWIN__ )
 
-/* Memory tests require dlsym */
+/* Memory tests require dlsym
+ */
 #if defined( HAVE_GNU_DL_DLSYM ) && defined( __GNUC__ )
 
 #define HAVE_CSPLIT_TEST_MEMORY	1
@@ -50,9 +53,13 @@ extern "C" {
 
 extern int csplit_test_malloc_attempts_before_fail;
 
+#if defined( OPTIMIZATION_DISABLED ) && defined( HAVE_NO_BUILTIN_MEMCPY )
 extern int csplit_test_memcpy_attempts_before_fail;
+#endif
 
+#if defined( OPTIMIZATION_DISABLED )
 extern int csplit_test_memset_attempts_before_fail;
+#endif
 
 extern int csplit_test_realloc_attempts_before_fail;
 

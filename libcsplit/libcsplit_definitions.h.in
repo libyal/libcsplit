@@ -19,8 +19,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#if !defined( LIBCSPLIT_INTERNAL_DEFINITIONS_H )
-#define LIBCSPLIT_INTERNAL_DEFINITIONS_H
+#if !defined( _LIBCSPLIT_INTERNAL_DEFINITIONS_H )
+#define _LIBCSPLIT_INTERNAL_DEFINITIONS_H
 
 #include <common.h>
 #include <types.h>
@@ -43,5 +43,5 @@
 
 #endif /* !defined( HAVE_LOCAL_LIBCSPLIT ) */
 
-#endif
+#endif /* !defined( _LIBCSPLIT_INTERNAL_DEFINITIONS_H ) */
 

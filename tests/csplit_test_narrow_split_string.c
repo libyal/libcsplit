@@ -48,10 +48,14 @@ int csplit_test_narrow_split_string_initialize(
 	int result                                    = 0;
 
 #if defined( HAVE_CSPLIT_TEST_MEMORY )
-	int number_of_malloc_fail_tests                      = 4;
-	int number_of_memcpy_fail_tests                      = 1;
-	int number_of_memset_fail_tests                      = 3;
-	int test_number                                      = 0;
+	int number_of_malloc_fail_tests               = 4;
+#if defined( OPTIMIZATION_DISABLED ) && defined( HAVE_NO_BUILTIN_MEMCPY )
+	int number_of_memcpy_fail_tests               = 1;
+#endif
+#if defined( OPTIMIZATION_DISABLED )
+	int number_of_memset_fail_tests               = 3;
+#endif
+	int test_number                               = 0;
 #endif
 
 	/* Test libcsplit_narrow_split_string_initialize
@@ -60,6 +64,154 @@ int csplit_test_narrow_split_string_initialize(
 	          &split_string,
 	          "Test",
 	          5,
+	          1,
+	          &error );
+
+	CSPLIT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	CSPLIT_TEST_ASSERT_IS_NOT_NULL(
+	 "split_string",
+	 split_string );
+
+	CSPLIT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libcsplit_narrow_split_string_free(
+	          &split_string,
+	          &error );
+
+	CSPLIT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	CSPLIT_TEST_ASSERT_IS_NULL(
+	 "split_string",
+	 split_string );
+
+	CSPLIT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libcsplit_narrow_split_string_initialize(
+	          &split_string,
+	          NULL,
+	          0,
+	          0,
+	          &error );
+
+	CSPLIT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	CSPLIT_TEST_ASSERT_IS_NOT_NULL(
+	 "split_string",
+	 split_string );
+
+	CSPLIT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libcsplit_narrow_split_string_free(
+	          &split_string,
+	          &error );
+
+	CSPLIT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	CSPLIT_TEST_ASSERT_IS_NULL(
+	 "split_string",
+	 split_string );
+
+	CSPLIT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libcsplit_narrow_split_string_initialize(
+	          &split_string,
+	          "Test",
+	          0,
+	          0,
+	          &error );
+
+	CSPLIT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	CSPLIT_TEST_ASSERT_IS_NOT_NULL(
+	 "split_string",
+	 split_string );
+
+	CSPLIT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libcsplit_narrow_split_string_free(
+	          &split_string,
+	          &error );
+
+	CSPLIT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	CSPLIT_TEST_ASSERT_IS_NULL(
+	 "split_string",
+	 split_string );
+
+	CSPLIT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libcsplit_narrow_split_string_initialize(
+	          &split_string,
+	          "Test",
+	          5,
+	          0,
+	          &error );
+
+	CSPLIT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	CSPLIT_TEST_ASSERT_IS_NOT_NULL(
+	 "split_string",
+	 split_string );
+
+	CSPLIT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libcsplit_narrow_split_string_free(
+	          &split_string,
+	          &error );
+
+	CSPLIT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	CSPLIT_TEST_ASSERT_IS_NULL(
+	 "split_string",
+	 split_string );
+
+	CSPLIT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libcsplit_narrow_split_string_initialize(
+	          &split_string,
+	          NULL,
+	          0,
 	          1,
 	          &error );
 
@@ -140,6 +292,25 @@ int csplit_test_narrow_split_string_initialize(
 	result = libcsplit_narrow_split_string_initialize(
 	          &split_string,
 	          "Test",
+	          (size_t) SSIZE_MAX + 1,
+	          1,
+	          &error );
+
+	CSPLIT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	CSPLIT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libcsplit_narrow_split_string_initialize(
+	          &split_string,
+	          "Test",
 	          5,
 	          -1,
 	          &error );
@@ -195,6 +366,7 @@ int csplit_test_narrow_split_string_initialize(
 			 &error );
 		}
 	}
+#if defined( OPTIMIZATION_DISABLED ) && defined( HAVE_NO_BUILTIN_MEMCPY )
 	for( test_number = 0;
 	     test_number < number_of_memcpy_fail_tests;
 	     test_number++ )
@@ -233,6 +405,9 @@ int csplit_test_narrow_split_string_initialize(
 			 &error );
 		}
 	}
+#endif /* defined( OPTIMIZATION_DISABLED ) && defined( HAVE_NO_BUILTIN_MEMCPY ) */
+
+#if defined( OPTIMIZATION_DISABLED )
 	for( test_number = 0;
 	     test_number < number_of_memset_fail_tests;
 	     test_number++ )
@@ -271,6 +446,8 @@ int csplit_test_narrow_split_string_initialize(
 			 &error );
 		}
 	}
+#endif /* defined( OPTIMIZATION_DISABLED ) */
+
 #endif /* defined( HAVE_CSPLIT_TEST_MEMORY ) */
 
 	return( 1 );
@@ -298,8 +475,28 @@ on_error:
 int csplit_test_narrow_split_string_free(
      void )
 {
-	libcerror_error_t *error = NULL;
-	int result               = 0;
+	libcerror_error_t *error                      = NULL;
+	libcsplit_narrow_split_string_t *split_string = NULL;
+	int result                                    = 0;
+
+	/* Test regular cases
+	 */
+	result = libcsplit_narrow_split_string_free(
+	          &split_string,
+	          &error );
+
+	CSPLIT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	CSPLIT_TEST_ASSERT_IS_NULL(
+	 "split_string",
+	 split_string );
+
+	CSPLIT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
 
 	/* Test error cases
 	 */
@@ -669,6 +866,31 @@ int csplit_test_narrow_split_string_get_segment_by_index(
 	 string_segment_size,
 	 (size_t) 5 );
 
+	result = libcsplit_narrow_split_string_get_segment_by_index(
+	          split_string,
+	          5,
+	          &string_segment,
+	          &string_segment_size,
+	          &error );
+
+	CSPLIT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	CSPLIT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	CSPLIT_TEST_ASSERT_IS_NOT_NULL(
+	 "string_segment",
+	 string_segment );
+
+	CSPLIT_TEST_ASSERT_EQUAL_SIZE(
+	 "string_segment_size",
+	 string_segment_size,
+	 (size_t) 2 );
+
 	/* Test error cases
 	 */
 	result = libcsplit_narrow_split_string_get_segment_by_index(
@@ -693,6 +915,25 @@ int csplit_test_narrow_split_string_get_segment_by_index(
 	result = libcsplit_narrow_split_string_get_segment_by_index(
 	          split_string,
 	          -1,
+	          &string_segment,
+	          &string_segment_size,
+	          &error );
+
+	CSPLIT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	CSPLIT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libcsplit_narrow_split_string_get_segment_by_index(
+	          split_string,
+	          6,
 	          &string_segment,
 	          &string_segment_size,
 	          &error );
@@ -861,6 +1102,22 @@ int csplit_test_narrow_split_string_set_segment_by_index(
 	 "error",
 	 error );
 
+	result = libcsplit_narrow_split_string_set_segment_by_index(
+	          split_string,
+	          0,
+	          NULL,
+	          0,
+	          &error );
+
+	CSPLIT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	CSPLIT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
 	/* Test error cases
 	 */
 	result = libcsplit_narrow_split_string_set_segment_by_index(
@@ -903,6 +1160,25 @@ int csplit_test_narrow_split_string_set_segment_by_index(
 
 	result = libcsplit_narrow_split_string_set_segment_by_index(
 	          split_string,
+	          1,
+	          string,
+	          4,
+	          &error );
+
+	CSPLIT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	CSPLIT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libcsplit_narrow_split_string_set_segment_by_index(
+	          split_string,
 	          0,
 	          NULL,
 	          4,
@@ -923,7 +1199,7 @@ int csplit_test_narrow_split_string_set_segment_by_index(
 	result = libcsplit_narrow_split_string_set_segment_by_index(
 	          split_string,
 	          0,
-	          (char *)( (intptr_t) string - ( 1 * sizeof( char ) ) ),
+	          (char *) ( (intptr_t) string - ( 1 * sizeof( char ) ) ),
 	          4,
 	          &error );
 
@@ -942,7 +1218,7 @@ int csplit_test_narrow_split_string_set_segment_by_index(
 	result = libcsplit_narrow_split_string_set_segment_by_index(
 	          split_string,
 	          0,
-	          (char *)( (intptr_t) string + ( 2 * sizeof( char ) ) ),
+	          (char *) ( (intptr_t) string + ( 2 * sizeof( char ) ) ),
 	          4,
 	          &error );
 
@@ -961,8 +1237,27 @@ int csplit_test_narrow_split_string_set_segment_by_index(
 	result = libcsplit_narrow_split_string_set_segment_by_index(
 	          split_string,
 	          0,
-	          (char *)( (intptr_t) string + ( 4 * sizeof( char ) ) ),
+	          (char *) ( (intptr_t) string + ( 4 * sizeof( char ) ) ),
 	          4,
+	          &error );
+
+	CSPLIT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	CSPLIT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libcsplit_narrow_split_string_set_segment_by_index(
+	          split_string,
+	          0,
+	          (char *) ( (intptr_t) string + ( 5 * sizeof( char ) ) ),
+	          0,
 	          &error );
 
 	CSPLIT_TEST_ASSERT_EQUAL_INT(

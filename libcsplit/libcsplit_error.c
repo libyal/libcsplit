@@ -77,7 +77,7 @@ int libcsplit_error_sprint(
  */
 int libcsplit_error_backtrace_fprint(
      libcsplit_error_t *error,
-      FILE *stream )
+     FILE *stream )
 {
 	int print_count = 0;
 
