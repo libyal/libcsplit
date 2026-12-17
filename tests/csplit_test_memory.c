@@ -82,8 +82,6 @@ void *malloc(
 	return( ptr );
 }
 
-#if defined( OPTIMIZATION_DISABLED ) && defined( HAVE_NO_BUILTIN_MEMCPY )
-
 static void *(*csplit_test_real_memcpy)(void *, const void *, size_t) = NULL;
 int csplit_test_memcpy_attempts_before_fail                           = -1;
 
@@ -125,10 +123,6 @@ void *memcpy(
 	return( destination );
 }
 
-#endif /* defined( OPTIMIZATION_DISABLED ) && defined( HAVE_NO_BUILTIN_MEMCPY ) */
-
-#if defined( OPTIMIZATION_DISABLED )
-
 static void *(*csplit_test_real_memset)(void *, int, size_t) = NULL;
 int csplit_test_memset_attempts_before_fail                  = -1;
 
@@ -169,8 +163,6 @@ void *memset(
 
 	return( ptr );
 }
-
-#endif /* defined( OPTIMIZATION_DISABLED ) */
 
 static void *(*csplit_test_real_realloc)(void *, size_t) = NULL;
 int csplit_test_realloc_attempts_before_fail             = -1;
