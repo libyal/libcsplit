@@ -54,6 +54,16 @@
 
 #if defined( LIBCSPLIT_HAVE_WIDE_CHARACTER_TYPE )
 
+#if defined( __clang_analyzer__ ) && defined( HAVE_WCSNCMP )
+/* Clang Static Analyzer's unix.cstring.UninitializedRead treats wmemcmp size as bytes
+ */
+#if defined( wide_string_compare )
+#undef wide_string_compare
+#endif
+#define wide_string_compare( string1, string2, size ) \
+	wcsncmp( string1, string2, size )
+#endif
+
 #if defined( HAVE_CSPLIT_TEST_FUNCTION_HOOK )
 
 int csplit_test_wide_split_string_get_string_attempts_before_fail           = -1;
